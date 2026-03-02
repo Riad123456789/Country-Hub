@@ -1,20 +1,34 @@
-import React, { use } from 'react'
+import React, { use, useState } from 'react'
+import CuntryCard from './CuntryCard'
 
 const SingleCountry = ({ countriesPromise }) => {
   const CountriesData = use(countriesPromise)
+  const [VisitedFlag, setVisitedFlag] = useState([])
+
+  const HandleVisitedFlag = country => {
+    const newFlag = [...VisitedFlag, country]
+    setVisitedFlag(newFlag)
+  }
 
   return (
     <div className=''>
-      <p className='text-3xl font-bold uppercase'>
+      <p className='text-3xl font-bold uppercase mt-5'>
         Countries : {CountriesData.countries.length}
       </p>
 
+      <div className='my-10 bg-blue-400 p-12 rounded-md'>
+        <p className='text-2xl font-bold'>count : {VisitedFlag.length}</p>
+        {
+          VisitedFlag.map(flag=><img className='w-5 h-5' src={flag.flags.flags.png}></img>)
+        }
+      </div>
       <div className='mt-4 grid grid-cols-4 gap-3 '>
         {CountriesData.countries.map(country => (
-          <div className='border p-4 flex gap-4'>
-            <p className='font-medium'>{country.name.common}</p>
-            <img className='w-10 h-10' src={country.flags.flags.png} alt="" />
-          </div>
+          <CuntryCard
+            key={country.cca3.cca3}
+            HandleVisitedFlag={HandleVisitedFlag}
+            country={country}
+          ></CuntryCard>
         ))}
       </div>
     </div>
